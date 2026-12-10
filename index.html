@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Barbican Show Report">
+        <meta name="author" content="Tom Simpson">
+        <title>Barbican Show Report</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="styles.css">
+        <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAAArUlEQVR4AdWRIQzDIBBFz/t57/2SmqnJGgxiuq7eT+Nqi62dd5MYFD64KpIaDBt35nYj+D7D/3kJcAClQ5XRf3G5LQ1U9rZcTihT3mY9LaEpVyCuUcofXE9C7Mnbv7RHiRPFIOULu8JspKTuMWshR+oHjSP+c6Ce+I2AlgfbeaVjpbQ1ZkCclDC7sAEht+XYjhwKkxoHIMFHQZ6jUqNJd1QXy96Wkfzb7RSllHwAIxkDMq42bzMAAAAASUVORK5CYII=" type="image/x-icon">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+        <!-- Microsoft Authentication Library (MSAL) for Office 365 integration -->
+        <script src="https://alcdn.msauth.net/browser/2.38.0/js/msal-browser.min.js"></script>
+    </head>
+    <body>
+        <nav class="navbar bg-dark" data-bs-theme="dark">
+            <div class="container-fluid">
+                <a class="navbar-brand text-warning" href="#">Barbican Music Tech Show Report</a>
+            </div>
+        </nav>
+
+        <main class="container mt-5">
+            <div class="row">
+                <div class="col-md-6 offset-md-3">
+                    <form action="#" method="post">
+                        <div class="mb-3">
+                            <label for="show-date" class="form-label">Show Date:</label>
+                            <input type="date" class="form-control" id="show-date" name="show-date" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="show-number" class="form-label">Show Number:</label>
+                            <input type="text" class="form-control" id="show-number" name="show-number" pattern="[0-9]{5}" placeholder="00000" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="show-name" class="form-label">Show Name:</label>
+                            <input type="text" class="form-control" id="show-name" name="show-name" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="venue" class="form-label">Venue:</label>
+                            <select class="form-control" id="venue" name="venue" required>
+                                <option value="">Select a venue</option>
+                            </select>
+                        </div>
+
+                        <div id="roof-setting-container" class="mb-3" style="display: none;">
+                            <label for="roof-setting" class="form-label">Roof Setting:</label>
+                            <select class="form-control" id="roof-setting" name="roof-setting" required>
+                                <option value="">Select a roof setting</option>
+                                <option value="Full Rig">Full Rig</option>
+                                <option value="Stadium">Stadium</option>
+                                <option value="Mod 3">Mod 3</option>
+                                <option value="Mod 4">Mod 4</option>
+                                <option value="Chamber Steep">Chamber Steep</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div id="lux-reading-checkbox-container" class="mb-3" style="display: none;">
+                            <label for="lux-reading" class="form-label">Lux Reading?</label>
+                            <input type="checkbox" class="form-check-input" id="lux-reading" name="lux-reading">
+                        </div>
+
+                        <div id="lux-reading-container" class="mb-3" style="display: none;">
+                            <label class="form-label">Lux Readings:</label>
+                            <table class="table table-sm table-bordered" id="lux-readings-table">
+                                <thead>
+                                    <tr>
+                                        <th></th>
+                                        <th>Stage right</th>
+                                        <th>Stage left</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Rehearsal</td>
+                                        <td><input type="number" class="form-control form-control-sm"></td>
+                                        <td><input type="number" class="form-control form-control-sm"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Show</td>
+                                        <td><input type="number" class="form-control form-control-sm"></td>
+                                        <td><input type="number" class="form-control form-control-sm"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="mb-3" id="other-roof-container" style="display: none;">
+                            <label for="other-roof" class="form-label">Please specify other roof setting:</label>
+                            <input type="text" class="form-control" id="other-roof" name="other-roof">
+                        </div>
+
+                        <div class="mb-3" id="other-venue-container" style="display: none;">
+                            <label for="other-venue" class="form-label">Please specify other venue:</label>
+                            <input type="text" class="form-control" id="other-venue" name="other-venue">
+                        </div>
+
+                        <div class="mb-3">
+                            <!-- <label class="form-label">Times:</label> -->
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Time Up</th>
+                                        <th>Time Down</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="times-table-body">
+                                    <tr>
+                                        <td><input type="time" class="form-control form-control-sm"></td>
+                                        <td><input type="time" class="form-control form-control-sm"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="d-flex gap-2">
+                                <button type="button" class="btn btn-sm btn-light border-dark" id="add-time-row">+</button>
+                                <button type="button" class="btn btn-sm btn-light border-dark" id="remove-time-row">−</button>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="equipment" class="form-label">Equipment:</label>
+                            <div class="accordion" id="equipmentAccordion">
+                                <!-- AV section -->
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingAV">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#avCollapse">
+                                            AV
+                                        </button>
+                                    </h2>
+                                    <div id="avCollapse" class="accordion-collapse collapse" aria-labelledby="headingAV" data-bs-parent="#equipmentAccordion">
+                                        <div class="accordion-body"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Lighting section -->
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingLighting">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#lightingCollapse">
+                                            Lighting
+                                        </button>
+                                    </h2>
+                                    <div id="lightingCollapse" class="accordion-collapse collapse" aria-labelledby="headingLighting" data-bs-parent="#equipmentAccordion">
+                                        <div class="accordion-body"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Sound section -->
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingSound">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#soundCollapse">
+                                            Sound
+                                        </button>
+                                    </h2>
+                                    <div id="soundCollapse" class="accordion-collapse collapse" aria-labelledby="headingSound" data-bs-parent="#equipmentAccordion">
+                                        <div class="accordion-body"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="comments" class="form-label">Comments:</label>
+                            <textarea class="form-control" id="comments" name="comments" rows="4" required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="Technicians" class="form-label">Technicians:</label>
+                            <input type="text" class="form-control" id="Technicians" name="Technicians" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="Freelancers" class="form-label">Freelancers:</label>
+                            <input type="text" class="form-control" id="Freelancers" name="Freelancers" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="washup-meeting" class="form-label">Washup Meeting Required? </label>
+                            <input type="checkbox" class="form-check-input" id="washup-meeting" name="washup-meeting">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary mt-3 w-100">Submit</button>
+                        <button type="button" class="btn btn-secondary mt-2 w-100" id="autofill-btn">Autofill (Temp)</button>
+                        <button type="button" class="btn btn-danger mt-2 w-100" id="clear-form-btn">Clear All Entries</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+        <footer class="bg-dark text-white d-flex flex-column text-center text-md-row justify-content-around py-3 px-3 mt-5">
+            <p>&copy; 2026 Tom Simpson</p>
+            <p><a class="text-white" href="mailto:thomas.simpson@barbican.org.uk">thomas.simpson@barbican.org.uk</a></p>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>

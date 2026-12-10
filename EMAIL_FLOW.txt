@@ -1,0 +1,102 @@
+================================================================================
+                      EMAIL SUBMISSION FLOW DIAGRAM
+================================================================================
+
+USER FILLS FORM AND CLICKS SUBMIT
+│
+├─ Form collects all data (fields, equipment, times, lux, etc.)
+│  └─ Generates PDF with jsPDF
+│
+├─ Attempts Microsoft Graph authentication
+│  │
+│  ├─ IF First Time:
+│  │  ├─ Browser opens popup login window
+│  │  ├─ User logs in with Office 365 account
+│  │  ├─ User grants permission to send emails
+│  │  └─ Authentication token is stored in sessionStorage
+│  │
+│  └─ IF Already Logged In:
+│     └─ Uses stored authentication token
+│
+├─ Sends email via Microsoft Graph API
+│  ├─ Attaches PDF to email
+│  ├─ Prefills subject: "Show Report - [Show Name] ([Date])"
+│  ├─ Prefills body with show details
+│  ├─ Sends TO: musictechnical@barbican.org.uk
+│  └─ Sends TO: concerthallperformancereport@barbican.org.uk
+│
+├─ Email Sends Successfully?
+│  │
+│  ├─ YES → Form clears, "Report sent successfully!" message shown
+│  │        └─ localStorage is cleared
+│  │
+│  └─ NO → Fallback to PDF download
+│          ├─ PDF is downloaded to user's computer
+│          └─ User can manually attach and send if needed
+│
+└─ User can submit again without logging in (session stays active)
+
+================================================================================
+                        AUTHENTICATION FLOW
+================================================================================
+
+Browser                                Azure                 Microsoft Graph
+  │                                      │                          │
+  │  1. User clicks Submit               │                          │
+  │─────────────────────────────────────>│                          │
+  │                                      │                          │
+  │  2. Opens login popup                │                          │
+  │  3. User enters credentials          │                          │
+  │  4. User grants permissions          │                          │
+  │  5. Receives auth token              │                          │
+  │<─────────────────────────────────────│                          │
+  │                                      │                          │
+  │  6. Stores token in sessionStorage   │                          │
+  │                                      │                          │
+  │  7. Sends email request (token + PDF)│                          │
+  ├──────────────────────────────────────────────────────────────────>
+  │                                      │                          │
+  │                                      │       Email is sent       │
+  │                                      │       to recipients       │
+  │                                      │                          │
+  │  8. Receives "Success" response      │                          │
+  │<──────────────────────────────────────────────────────────────────
+  │                                      │                          │
+  │  9. Clears form & shows success      │                          │
+  │                                      │                          │
+
+================================================================================
+                            SECURITY NOTES
+================================================================================
+
+✓ User logs in with their OWN Office 365 account (not shared credentials)
+✓ Email is sent FROM the logged-in user's account
+✓ Token is stored securely in sessionStorage (cleared on tab close)
+✓ Client ID is public (by design in OAuth2)
+✓ Sensitive data never reaches Azure without authentication
+✓ PDF is generated locally in browser, not sent to any server
+
+================================================================================
+                        WHAT HAPPENS IF EMAIL FAILS
+================================================================================
+
+Failure Reasons:
+  - Microsoft Graph API is down
+  - Network connection is lost
+  - User didn't grant permissions
+  - Office 365 account doesn't have Mail.Send permission
+
+Fallback Behavior:
+  1. Email attempt times out or returns error
+  2. System logs error to browser console
+  3. User sees alert: "Email send failed. Downloading PDF instead."
+  4. PDF is downloaded to user's Downloads folder
+  5. User can manually:
+     - Open Outlook
+     - Create new email
+     - Attach the downloaded PDF
+     - Send to music team email addresses
+
+This ensures reports are NEVER lost, even if email fails.
+
+================================================================================

@@ -1,0 +1,285 @@
+{
+    "Concert Hall": {
+        "av": [
+            { "name": "Panasonic 20k Projector", "type": "checkbox" },
+            { "name": "Panasonic 10k Projector", "type": "number", "max": 2 },
+            { "name": "Side Screens", "type": "checkbox" },
+            { "name": "6m Screen", "type": "checkbox" },
+            { "name": "8m Screen", "type": "checkbox" },
+            { "name": "Scope Screen", "type": "checkbox" },
+            { "name": "House Laptop", "type": "number", "max": 4 },
+            { "name": "AV Macbook", "type": "number", "max": 2 },
+            { "name": "24\" Comfort Monitor", "type": "number", "max": 4 },
+            { "name": "42\" Comfort Monitor", "type": "number", "max": 2 },
+            { "name": "Decimator MD-Cross", "type": "number", "max": 4 },
+            { "name": "Panasonic PTZ", "type": "number", "max": 10 }
+        ],
+        "lighting": [
+            { "name": "GrandMA2", "type": "checkbox" },
+            { "name": "Full Rig", "type": "checkbox" },
+            { "name": "Orchestra Rig", "type": "checkbox" },
+            { "name": "Smartbats", "type": "number", "max": 24 },
+            { "name": "Titan Tubes", "type": "number", "max": 16 },
+            { "name": "Ghost Hazer", "type": "number", "max": 2 },
+            { "name": "Antari Hazer", "type": "number", "max": 2 }
+        ],
+        "sound": [
+            { "name": "Digico Q7", "type": "checkbox" },
+            { "name": "Digico 326 FOH", "type": "checkbox" },
+            { "name": "Digico 326 On Stage", "type": "checkbox" },
+            { "name": "Handheld", "type": "number", "max": 10 },
+            { "name": "Lapel", "type": "number", "max": 10 },
+            { "name": "Headset", "type": "number", "max": 10 },
+            { "name": "Mics as per list", "type": "checkbox" },
+            { "name": "M4", "type": "number", "max": 16 },
+            { "name": "Amp Rack", "type": "checkbox" },
+            { "name": "Max-15", "type": "number", "max": 8 },
+            { "name": "SD Rack", "type": "checkbox" },
+            { "name": "D Rack", "type": "checkbox" },
+            { "name": "Hotspot", "type": "number", "max": 4 },
+            { "name": "Wired IEM (Crown)", "type": "number", "max": 8 },
+            { "name": "Wired IEM (Behringer)", "type": "number", "max": 40 },
+            { "name": "Wireless IEM", "type": "number", "max": 10 },
+            { "name": "Sound Macbook", "type": "checkbox"},
+            { "name": "PCDI", "type": "number", "max": 10 },
+            { "name": "USB PCDI", "type": "number", "max": 10 }
+        ]
+    },
+    "Auditorium 1": {
+        "av": [
+            { "name": "House Projector", "type": "checkbox" },
+            { "name": "House Screen", "type": "checkbox" },
+            { "name": "House Stream Kit", "type": "checkbox" },
+            { "name": "House Laptop", "type": "number", "max": 4 },
+            { "name": "Panasonic PTZ", "type": "number", "max": 10 },
+            { "name": "24\" Comfort Monitor", "type": "number", "max": 4 },
+            { "name": "Decimator MD-Cross", "type": "number", "max": 4 }
+        ],
+        "lighting": [
+            { "name": "GrandMA2", "type": "checkbox" },
+            { "name": "House Rig", "type": "checkbox" }
+        ],
+        "sound": [
+            { "name": "QL1 In Booth", "type": "checkbox" },
+            { "name": "House PA", "type": "checkbox" },
+            { "name": "Lectern Mic", "type": "number", "max": 4 },
+            { "name": "Handheld", "type": "number", "max": 10 },
+            { "name": "Lapel", "type": "number", "max": 10 },
+            { "name": "Camera Feed", "type": "checkbox" },
+            { "name": "PCDI", "type": "number", "max": 10 },
+            { "name": "USB PCDI", "type": "number", "max": 10 }
+        ]
+    },
+    "Auditorium 2": {
+        "av": [
+            { "name": "House Projector", "type": "checkbox" },
+            { "name": "House Screen", "type": "checkbox" },
+            { "name": "House Stream Kit", "type": "checkbox" },
+            { "name": "House Laptop", "type": "number", "max": 4 },
+            { "name": "Panasonic PTZ", "type": "number", "max": 10 },
+            { "name": "24\" Comfort Monitor", "type": "number", "max": 4 },
+            { "name": "Decimator MD-Cross", "type": "number", "max": 4 }
+        ],
+        "lighting": [
+            { "name": "GrandMA2", "type": "checkbox" },
+            { "name": "House Rig", "type": "checkbox" }
+        ],
+        "sound": [
+            { "name": "QL1 In Booth", "type": "checkbox" },
+            { "name": "House PA", "type": "checkbox" },
+            { "name": "Lectern Mic", "type": "number", "max": 4 },
+            { "name": "Handheld", "type": "number", "max": 10 },
+            { "name": "Lapel", "type": "number", "max": 10 },
+            { "name": "Camera Feed", "type": "checkbox" },
+            { "name": "PCDI", "type": "number", "max": 10 },
+            { "name": "USB PCDI", "type": "number", "max": 10 }
+        ]
+    },
+    "Cinema 1": {
+        "av": [
+            { "name": "House Projector", "type": "checkbox" },
+            { "name": "House Screen", "type": "checkbox" },
+            { "name": "House Stream Kit", "type": "checkbox" },
+            { "name": "House Laptop", "type": "number", "max": 4 },
+            { "name": "Panasonic PTZ", "type": "number", "max": 10 },
+            { "name": "24\" Comfort Monitor", "type": "number", "max": 4 },
+            { "name": "Decimator MD-Cross", "type": "number", "max": 4 }
+        ],
+        "lighting": [
+            { "name": "GrandMA2", "type": "checkbox" },
+            { "name": "House Rig", "type": "checkbox" }
+        ],
+        "sound": [
+            { "name": "QL1 In Booth", "type": "checkbox" },
+            { "name": "House PA", "type": "checkbox" },
+            { "name": "Lectern Mic", "type": "number", "max": 4 },
+            { "name": "Handheld", "type": "number", "max": 10 },
+            { "name": "Lapel", "type": "number", "max": 10 },
+            { "name": "Camera Feed", "type": "checkbox" },
+            { "name": "PCDI", "type": "number", "max": 10 },
+            { "name": "USB PCDI", "type": "number", "max": 10 }
+        ]
+    },
+    "Frobisher 1,2,3": {
+        "av": [
+            { "name": "House Projector", "type": "checkbox" },
+            { "name": "House Screen", "type": "checkbox" },
+            { "name": "Hybrid Kit", "type": "checkbox" },
+            { "name": "House Laptop", "type": "number", "max": 4 },
+            { "name": "55\" Plasma", "type": "number", "max": 12 },
+            { "name": "75\" Plasma", "type": "number", "max": 2},
+            { "name": "Video Signal Distribution (E.g. HDMI to SDI Converter)", "type": "checkbox" }
+        ],
+        "lighting": [
+            { "name": "Smartbats", "type": "number", "max": 24 }
+        ],
+        "sound": [
+            { "name": "Frob 1 end", "type": "checkbox" },
+            { "name": "From 3 end", "type": "checkbox" },
+            { "name": "Soundcraft", "type": "checkbox" },
+            { "name": "House PA", "type": "checkbox" },
+            { "name": "Dalek", "type": "checkbox" },
+            { "name": "Lectern Mic", "type": "number", "max": 4 },
+            { "name": "JTS Handheld", "type": "number", "max": 10 },
+            { "name": "JTS Lapel", "type": "number", "max": 10 },
+            { "name": "JTS Headset", "type": "number", "max": 10 },
+            { "name": "PCDI", "type": "number", "max": 10 },
+            { "name": "USB PCDI", "type": "number", "max": 10 }
+        ]
+    },
+    "Frobisher 4,5,6": {
+        "av": [
+            { "name": "House Projector", "type": "checkbox" },
+            { "name": "House Screen", "type": "checkbox" },
+            { "name": "Hybrid Kit", "type": "checkbox" },
+            { "name": "House Laptop", "type": "number", "max": 4 },
+            { "name": "55\" Plasma", "type": "number", "max": 12 },
+            { "name": "75\" Plasma", "type": "number", "max": 2},
+            { "name": "Video Signal Distribution (E.g. HDMI to SDI Converter)", "type": "checkbox" }
+        ],
+        "lighting": [
+            { "name": "Smartbats", "type": "number", "max": 24 }
+        ],
+        "sound": [
+            { "name": "Frob 1 end", "type": "checkbox" },
+            { "name": "From 3 end", "type": "checkbox" },
+            { "name": "Soundcraft", "type": "checkbox" },
+            { "name": "House PA", "type": "checkbox" },
+            { "name": "Dalek", "type": "checkbox" },
+            { "name": "Lectern Mic", "type": "number", "max": 4 },
+            { "name": "JTS Handheld", "type": "number", "max": 10 },
+            { "name": "JTS Lapel", "type": "number", "max": 10 },
+            { "name": "JTS Headset", "type": "number", "max": 10 },
+            { "name": "PCDI", "type": "number", "max": 10 },
+            { "name": "USB PCDI", "type": "number", "max": 10 }
+        ]
+    },
+    "Club Stage": {
+        "av": [
+            { "name": "House Projector", "type": "checkbox" },
+            { "name": "House Screen", "type": "checkbox" },
+            { "name": "House Laptop", "type": "number", "max": 4 }
+        ],
+        "lighting": [
+            { "name": "GrandMA3", "type": "checkbox" },
+            { "name": "House Rig", "type": "checkbox" },
+            { "name": "Smartbats", "type": "number", "max": 24 },
+            { "name": "Titan Tubes", "type": "number", "max": 16 }
+        ],
+        "sound": [
+            { "name": "Dalek", "type": "checkbox" },
+            { "name": "Behringer X32", "type": "checkbox" },
+            { "name": "M7", "type": "checkbox" },
+            { "name": "Digico 326", "type": "checkbox" },
+            { "name": "Meyer 600 Sub", "type": "number", "max": 2 },
+            { "name": "Meyer UPJ", "type": "number", "max": 8 },
+            { "name": "Max-15", "type": "number", "max": 8 },
+            { "name": "Mics as per list", "type": "checkbox" }
+        ]
+    },
+    "Free Stage": {
+        "av": [
+        ],
+        "lighting": [
+            { "name": "House Rig", "type": "checkbox" },
+            { "name": "Smartbats", "type": "number", "max": 24 },
+            { "name": "Titan Tubes", "type": "number", "max": 16 }
+        ],
+        "sound": [
+            { "name": "Dalek", "type": "checkbox" },
+            { "name": "Behringer X32", "type": "checkbox" },
+            { "name": "M7", "type": "checkbox" },
+            { "name": "Digico 326", "type": "checkbox" },
+            { "name": "Meyer 600 Sub", "type": "number", "max": 2 },
+            { "name": "Meyer UPJ", "type": "number", "max": 8 },
+            { "name": "Max-15", "type": "number", "max": 8 },
+            { "name": "Mics as per list", "type": "checkbox" }
+        ]
+    },
+    "Garden Room": {
+        "av": [
+            { "name": "House Laptop", "type": "number", "max": 4 },
+            { "name": "55\" Plasma", "type": "number", "max": 12 },
+            { "name": "75\" Plasma", "type": "number", "max": 2},
+            { "name": "Video Signal Distribution (E.g. HDMI to SDI Converter)", "type": "checkbox" }
+        ],
+        "lighting": [
+            { "name": "Smartbats", "type": "checkbox" }
+        ],
+        "sound": [
+            { "name": "Soundcraft", "type": "checkbox" },
+            { "name": "House PA (Long Room)", "type": "checkbox" },
+            { "name": "House PA (Sideways)", "type": "checkbox" },
+            { "name": "House PA (Split)", "type": "checkbox" },
+            { "name": "Dalek", "type": "checkbox" },
+            { "name": "Lectern Mic", "type": "number", "max": 4 },
+            { "name": "JTS Handheld", "type": "number", "max": 10 },
+            { "name": "JTS Lapel", "type": "number", "max": 10 },
+            { "name": "JTS Headset", "type": "number", "max": 10 },
+            { "name": "PCDI", "type": "number", "max": 10 },
+            { "name": "USB PCDI", "type": "number", "max": 10 },
+            { "name": "Wireless IEM", "type": "checkbox" }
+        ]
+    },
+    "Conservatory": {
+        "av": [
+            { "name": "House Laptop", "type": "number", "max": 4 },
+            { "name": "55\" Plasma", "type": "number", "max": 12 },
+            { "name": "75\" Plasma", "type": "number", "max": 2 },
+            { "name": "Video Signal Distribution (E.g. HDMI to SDI Converter)", "type": "checkbox" }
+        ],
+        "lighting": [
+            { "name": "Smartbats", "type": "number", "max": 24 },
+            { "name": "Plantbed Lighting", "type": "checkbox" }
+        ],
+        "sound": [
+            { "name": "Stagepass", "type": "checkbox" },
+            { "name": "Switch Mic", "type": "number", "max": 4 },
+            { "name": "Dalek", "type": "checkbox" },
+            { "name": "Lectern Mic", "type": "number", "max": 4 },
+            { "name": "JTS Handheld", "type": "number", "max": 10 },
+            { "name": "JTS Lapel", "type": "number", "max": 10 },
+            { "name": "JTS Headset", "type": "number", "max": 10 }
+        ]
+    },
+    "Conservatory Terrace": {
+        "av": [
+            { "name": "House Laptop", "type": "number", "max": 4 },
+            { "name": "55\" Plasma", "type": "number", "max": 12 },
+            { "name": "75\" Plasma", "type": "number", "max": 2 },
+            { "name": "Video Signal Distribution (E.g. HDMI to SDI Converter)", "type": "checkbox" }
+        ],
+        "lighting": [
+            { "name": "Smartbats", "type": "number", "max": 24 }
+        ],
+        "sound": [
+            { "name": "Stagepass", "type": "checkbox" },
+            { "name": "Switch Mic", "type": "number", "max": 4 },
+            { "name": "Dalek", "type": "checkbox" },
+            { "name": "Lectern Mic", "type": "number", "max": 4 },
+            { "name": "JTS Handheld", "type": "number", "max": 10 },
+            { "name": "JTS Lapel", "type": "number", "max": 10 },
+            { "name": "JTS Headset", "type": "number", "max": 10 }
+        ]
+    }
+}
