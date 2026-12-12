@@ -1137,10 +1137,33 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         */
 
-        // Download the report so it can be attached manually if needed.
-        pdf.save(`${showName.toLowerCase().split(' ').join('_')}_show_report.pdf`);
-        
-        // Clear saved form data after successful PDF generation
+        const pdfFilename = `${showName.toLowerCase().split(' ').join('_')}_show_report.pdf`;
+
+        if (navigator.share && navigator.canShare) {
+            const pdfFile = new File([pdf.output('blob')], pdfFilename, {
+                type: 'application/pdf'
+            });
+
+            if (navigator.canShare({ files: [pdfFile] })) {
+                try {
+                    await navigator.share({
+                        files: [pdfFile],
+                        title: `${showName} Show Report`
+                    });
+                    clearFormData();
+                    return;
+                } catch (error) {
+                    if (error instanceof DOMException && error.name === 'AbortError') {
+                        return;
+                    }
+
+                    console.error('Unable to share PDF:', error);
+                    alert('Could not open the share sheet. Downloading the PDF instead.');
+                }
+            }
+        }
+
+        pdf.save(pdfFilename);
         clearFormData();
     });
 });

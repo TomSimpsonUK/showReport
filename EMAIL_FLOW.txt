@@ -1,13 +1,15 @@
 ================================================================================
-                       SHOW REPORT PDF DOWNLOAD FLOW
+                   SHOW REPORT PDF SHARE/DOWNLOAD FLOW
 ================================================================================
 
 1. User fills out the form and clicks Submit.
 2. The report is generated locally as a PDF.
-3. The PDF downloads to the user's device.
-4. The user can attach it to an email manually, including from Outlook on iOS.
+3. If the browser supports sharing PDF files, the device's native share sheet
+   opens so the user can choose an app such as Outlook.
+4. Otherwise, the PDF downloads for manual attachment.
 
 Azure authentication and automatic email sending are disabled. The MSAL
 library is not loaded, and the submit flow does not contact Microsoft Graph.
+This Web Share file flow is supported by iOS Safari and many Android browsers.
 
 ================================================================================
