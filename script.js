@@ -638,98 +638,98 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Autofill button for testing
-    document.getElementById('autofill-btn').addEventListener('click', function() {
-        document.getElementById('show-date').valueAsDate = new Date();
-        document.getElementById('show-number').value = '12345';
-        document.getElementById('show-name').value = 'Test Show';
-        document.getElementById('venue').value = 'Concert Hall';
-        document.getElementById('roof-setting').value = 'Full Rig';
-        document.getElementById('roof-setting').dispatchEvent(new Event('change'));
-        document.getElementById('lux-reading').checked = true;
-        document.getElementById('lux-reading').dispatchEvent(new Event('change'));
+    // document.getElementById('autofill-btn').addEventListener('click', function() {
+    //     document.getElementById('show-date').valueAsDate = new Date();
+    //     document.getElementById('show-number').value = '12345';
+    //     document.getElementById('show-name').value = 'Test Show';
+    //     document.getElementById('venue').value = 'Concert Hall';
+    //     document.getElementById('roof-setting').value = 'Full Rig';
+    //     document.getElementById('roof-setting').dispatchEvent(new Event('change'));
+    //     document.getElementById('lux-reading').checked = true;
+    //     document.getElementById('lux-reading').dispatchEvent(new Event('change'));
         
-        // Populate lux readings after table renders
-        setTimeout(() => {
-            document.querySelector('#lux-readings-table tbody tr:nth-child(1) td:nth-child(2) input').value = '500';
-            document.querySelector('#lux-readings-table tbody tr:nth-child(1) td:nth-child(3) input').value = '600';
-            document.querySelector('#lux-readings-table tbody tr:nth-child(2) td:nth-child(2) input').value = '700';
-            document.querySelector('#lux-readings-table tbody tr:nth-child(2) td:nth-child(3) input').value = '500';
-        }, 100);
+    //     // Populate lux readings after table renders
+    //     setTimeout(() => {
+    //         document.querySelector('#lux-readings-table tbody tr:nth-child(1) td:nth-child(2) input').value = '500';
+    //         document.querySelector('#lux-readings-table tbody tr:nth-child(1) td:nth-child(3) input').value = '600';
+    //         document.querySelector('#lux-readings-table tbody tr:nth-child(2) td:nth-child(2) input').value = '700';
+    //         document.querySelector('#lux-readings-table tbody tr:nth-child(2) td:nth-child(3) input').value = '500';
+    //     }, 100);
         
-        document.querySelector('#times-table-body tr:nth-child(1) td:nth-child(1) input').value = '10:00';
-        document.querySelector('#times-table-body tr:nth-child(1) td:nth-child(2) input').value = '17:00';
+    //     document.querySelector('#times-table-body tr:nth-child(1) td:nth-child(1) input').value = '10:00';
+    //     document.querySelector('#times-table-body tr:nth-child(1) td:nth-child(2) input').value = '17:00';
         
-        // Add a new row to times table and populate it
-        document.getElementById('add-time-row').click();
-        setTimeout(() => {
-            const timeRows = document.querySelectorAll('#times-table-body tr');
-            const lastRow = timeRows[timeRows.length - 1];
-            const timeInputs = lastRow.querySelectorAll('input[type="time"]');
-            if (timeInputs[0]) timeInputs[0].value = '14:00';
-            if (timeInputs[1]) timeInputs[1].value = '18:30';
-        }, 100);
+    //     // Add a new row to times table and populate it
+    //     document.getElementById('add-time-row').click();
+    //     setTimeout(() => {
+    //         const timeRows = document.querySelectorAll('#times-table-body tr');
+    //         const lastRow = timeRows[timeRows.length - 1];
+    //         const timeInputs = lastRow.querySelectorAll('input[type="time"]');
+    //         if (timeInputs[0]) timeInputs[0].value = '14:00';
+    //         if (timeInputs[1]) timeInputs[1].value = '18:30';
+    //     }, 100);
         
-        document.getElementById('comments').value = 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset\'s Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.\n\n Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset\'s Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.\n\n Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset\'s Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.\n\n Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset\'s Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.\n\n Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset\'s Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.\n\n Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset\'s Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.\n\n Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset\'s Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.\n\n Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset\'s Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.\n\n Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset\'s Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.';
-        document.getElementById('Technicians').value = 'Test Technician';
-        document.getElementById('Freelancers').value = 'Test Freelancer 1, Test Freelancer 2';
+    //     document.getElementById('comments').value = 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset\'s Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.\n\n Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset\'s Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.\n\n Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset\'s Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.\n\n Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset\'s Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.\n\n Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset\'s Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.\n\n Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset\'s Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.\n\n Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset\'s Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.\n\n Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset\'s Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.\n\n Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset\'s Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.';
+    //     document.getElementById('Technicians').value = 'Test Technician';
+    //     document.getElementById('Freelancers').value = 'Test Freelancer 1, Test Freelancer 2';
 
-        // Select equipment from each section with different quantities
-        // AV section - check 2 items (indices 0, 2)
-        const avCheckboxes = document.querySelectorAll('#avCollapse input[type="checkbox"]');
-        if (avCheckboxes[0]) {
-            avCheckboxes[0].checked = true;
-            avCheckboxes[0].dispatchEvent(new Event('change'));
-            const numberInput = avCheckboxes[0].closest('div.d-flex').querySelector('input[type="number"]');
-            if (numberInput) numberInput.value = '2';
-        }
-        if (avCheckboxes[2]) {
-            avCheckboxes[2].checked = true;
-            avCheckboxes[2].dispatchEvent(new Event('change'));
-            const numberInput = avCheckboxes[2].closest('div.d-flex').querySelector('input[type="number"]');
-            if (numberInput) numberInput.value = '1';
-        }
+    //     // Select equipment from each section with different quantities
+    //     // AV section - check 2 items (indices 0, 2)
+    //     const avCheckboxes = document.querySelectorAll('#avCollapse input[type="checkbox"]');
+    //     if (avCheckboxes[0]) {
+    //         avCheckboxes[0].checked = true;
+    //         avCheckboxes[0].dispatchEvent(new Event('change'));
+    //         const numberInput = avCheckboxes[0].closest('div.d-flex').querySelector('input[type="number"]');
+    //         if (numberInput) numberInput.value = '2';
+    //     }
+    //     if (avCheckboxes[2]) {
+    //         avCheckboxes[2].checked = true;
+    //         avCheckboxes[2].dispatchEvent(new Event('change'));
+    //         const numberInput = avCheckboxes[2].closest('div.d-flex').querySelector('input[type="number"]');
+    //         if (numberInput) numberInput.value = '1';
+    //     }
 
-        // Lighting section - check 3 items (indices 0, 1, 3)
-        const lightingCheckboxes = document.querySelectorAll('#lightingCollapse input[type="checkbox"]');
-        if (lightingCheckboxes[0]) {
-            lightingCheckboxes[0].checked = true;
-            lightingCheckboxes[0].dispatchEvent(new Event('change'));
-            const numberInput = lightingCheckboxes[0].closest('div.d-flex').querySelector('input[type="number"]');
-            if (numberInput) numberInput.value = '5';
-        }
-        if (lightingCheckboxes[1]) {
-            lightingCheckboxes[1].checked = true;
-            lightingCheckboxes[1].dispatchEvent(new Event('change'));
-            const numberInput = lightingCheckboxes[1].closest('div.d-flex').querySelector('input[type="number"]');
-            if (numberInput) numberInput.value = '3';
-        }
-        if (lightingCheckboxes[3]) {
-            lightingCheckboxes[3].checked = true;
-            lightingCheckboxes[3].dispatchEvent(new Event('change'));
-            const numberInput = lightingCheckboxes[3].closest('div.d-flex').querySelector('input[type="number"]');
-            if (numberInput) numberInput.value = '2';
-        }
+    //     // Lighting section - check 3 items (indices 0, 1, 3)
+    //     const lightingCheckboxes = document.querySelectorAll('#lightingCollapse input[type="checkbox"]');
+    //     if (lightingCheckboxes[0]) {
+    //         lightingCheckboxes[0].checked = true;
+    //         lightingCheckboxes[0].dispatchEvent(new Event('change'));
+    //         const numberInput = lightingCheckboxes[0].closest('div.d-flex').querySelector('input[type="number"]');
+    //         if (numberInput) numberInput.value = '5';
+    //     }
+    //     if (lightingCheckboxes[1]) {
+    //         lightingCheckboxes[1].checked = true;
+    //         lightingCheckboxes[1].dispatchEvent(new Event('change'));
+    //         const numberInput = lightingCheckboxes[1].closest('div.d-flex').querySelector('input[type="number"]');
+    //         if (numberInput) numberInput.value = '3';
+    //     }
+    //     if (lightingCheckboxes[3]) {
+    //         lightingCheckboxes[3].checked = true;
+    //         lightingCheckboxes[3].dispatchEvent(new Event('change'));
+    //         const numberInput = lightingCheckboxes[3].closest('div.d-flex').querySelector('input[type="number"]');
+    //         if (numberInput) numberInput.value = '2';
+    //     }
 
-        // Sound section - check 2 items (indices 0, 2)
-        const soundCheckboxes = document.querySelectorAll('#soundCollapse input[type="checkbox"]');
-        if (soundCheckboxes[0]) {
-            soundCheckboxes[0].checked = true;
-            soundCheckboxes[0].dispatchEvent(new Event('change'));
-            const numberInput = soundCheckboxes[0].closest('div.d-flex').querySelector('input[type="number"]');
-            if (numberInput) numberInput.value = '4';
-        }
-        if (soundCheckboxes[2]) {
-            soundCheckboxes[2].checked = true;
-            soundCheckboxes[2].dispatchEvent(new Event('change'));
-            const numberInput = soundCheckboxes[2].closest('div.d-flex').querySelector('input[type="number"]');
-            if (numberInput) numberInput.value = '1';
-        }
+    //     // Sound section - check 2 items (indices 0, 2)
+    //     const soundCheckboxes = document.querySelectorAll('#soundCollapse input[type="checkbox"]');
+    //     if (soundCheckboxes[0]) {
+    //         soundCheckboxes[0].checked = true;
+    //         soundCheckboxes[0].dispatchEvent(new Event('change'));
+    //         const numberInput = soundCheckboxes[0].closest('div.d-flex').querySelector('input[type="number"]');
+    //         if (numberInput) numberInput.value = '4';
+    //     }
+    //     if (soundCheckboxes[2]) {
+    //         soundCheckboxes[2].checked = true;
+    //         soundCheckboxes[2].dispatchEvent(new Event('change'));
+    //         const numberInput = soundCheckboxes[2].closest('div.d-flex').querySelector('input[type="number"]');
+    //         if (numberInput) numberInput.value = '1';
+    //     }
 
-        // Save all autofilled data after a delay to ensure DOM updates complete
-        setTimeout(() => {
-            saveFormData();
-        }, 300);
-    });
+    //     // Save all autofilled data after a delay to ensure DOM updates complete
+    //     setTimeout(() => {
+    //         saveFormData();
+    //     }, 300);
+    // });
 
     // Clear all entries button
     document.getElementById('clear-form-btn').addEventListener('click', function() {
