@@ -1,3 +1,4 @@
+/*
 // Microsoft Graph API Configuration
 const GRAPH_CONFIG = {
     CLIENT_ID: 'YOUR_CLIENT_ID', // Replace with your Azure app Client ID
@@ -138,6 +139,7 @@ async function sendEmailViaGraph(pdfDoc, showName, subject, body) {
         return false;
     }
 }
+*/
 
 // Ensure the DOM is fully loaded before running the script
 document.addEventListener('DOMContentLoaded', function() {
@@ -1106,6 +1108,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         pdf.setFont(undefined, 'normal');
 
+        /*
         // Prepare email data
         const emailSubject = `Show Report - ${showName} (${showDate})`;
         const emailBody = `<p>Show report for <strong>${showName}</strong></p>
@@ -1132,8 +1135,9 @@ document.addEventListener('DOMContentLoaded', function() {
         } else {
             console.log('Microsoft Graph authentication not available. Falling back to PDF download.');
         }
+        */
 
-        // Fallback: Download PDF if email not available
+        // Download the report so it can be attached manually if needed.
         pdf.save(`${showName.toLowerCase().split(' ').join('_')}_show_report.pdf`);
         
         // Clear saved form data after successful PDF generation
