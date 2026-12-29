@@ -169,13 +169,26 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="Technicians" class="form-label">Technicians:</label>
-                            <input type="text" class="form-control" id="Technicians" name="Technicians" required>
+                            <div class="accordion" id="technicianAccordion">
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingTechnicians">
+                                        <button class="accordion-button collapsed" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#techniciansCollapse"
+                                            aria-expanded="false" aria-controls="techniciansCollapse">
+                                            Technicians
+                                        </button>
+                                    </h2>
+                                    <div id="techniciansCollapse" class="accordion-collapse collapse"
+                                        aria-labelledby="headingTechnicians">
+                                        <div class="accordion-body"></div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="mb-3">
                             <label for="Freelancers" class="form-label">Freelancers:</label>
-                            <input type="text" class="form-control" id="Freelancers" name="Freelancers" required>
+                            <input type="text" class="form-control" id="Freelancers" name="Freelancers">
                         </div>
 
                         <div class="mb-3">

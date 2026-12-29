@@ -24,7 +24,18 @@
             { "name": "Antari Hazer", "type": "number", "max": 2 }
         ],
         "sound": [
+            { "name": "PA", "type": "select", "options": [
+                "Full PA",
+                "Flown PA with extra subs",
+                "Flown PA no cluster",
+                "Flown PA with cluster",
+                "Flown PA with front fills",
+                "Flown PA, front fills on extension",
+                "Flown PA, subs on floor"
+            ] },
+            { "name": "Wall speakers", "type": "checkbox" },
             { "name": "Digico Q7", "type": "checkbox" },
+            { "name": "Digico 326 in booth", "type": "checkbox" },
             { "name": "Digico 326 FOH", "type": "checkbox" },
             { "name": "Digico 326 On Stage", "type": "checkbox" },
             { "name": "Handheld", "type": "number", "max": 10 },

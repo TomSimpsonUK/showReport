@@ -144,6 +144,8 @@ async function sendEmailViaGraph(pdfDoc, showName, subject, body) {
 // Ensure the DOM is fully loaded before running the script
 document.addEventListener('DOMContentLoaded', function() {
     const STORAGE_KEY = 'barbican-show-report';
+    let selectedTechnicians = [];
+    let selectedPA = '';
 
     // Save form data to localStorage
     function saveFormData() {
@@ -156,9 +158,10 @@ document.addEventListener('DOMContentLoaded', function() {
             roofSetting: document.getElementById('roof-setting').value,
             luxReading: document.getElementById('lux-reading').checked,
             comments: document.getElementById('comments').value,
-            technicians: document.getElementById('Technicians').value,
+            technicians: selectedTechnicians,
             freelancers: document.getElementById('Freelancers').value,
             washupMeeting: document.getElementById('washup-meeting').checked,
+            pa: selectedPA,
             // Save equipment checkboxes
             equipment: {},
             // Save times table
@@ -206,6 +209,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
             const formData = JSON.parse(saved);
+            selectedPA = formData.pa || '';
             document.getElementById('show-date').value = formData.showDate || '';
             document.getElementById('show-number').value = formData.showNumber || '';
             document.getElementById('show-name').value = formData.showName || '';
@@ -220,7 +224,9 @@ document.addEventListener('DOMContentLoaded', function() {
             }
             document.getElementById('lux-reading').dispatchEvent(new Event('change'));
             document.getElementById('comments').value = formData.comments || '';
-            document.getElementById('Technicians').value = formData.technicians || '';
+            selectedTechnicians = Array.isArray(formData.technicians)
+                ? formData.technicians
+                : formData.technicians ? [formData.technicians] : [];
             document.getElementById('Freelancers').value = formData.freelancers || '';
             document.getElementById('washup-meeting').checked = formData.washupMeeting || false;
 
@@ -399,6 +405,10 @@ document.addEventListener('DOMContentLoaded', function() {
     venueSelect.addEventListener('change', function() {
         const selectedVenue = this.value;
 
+        if (selectedVenue !== 'Concert Hall') {
+            selectedPA = '';
+        }
+
         if (selectedVenue === 'Other') {
             //Clear equipment and add one default row + Other button
             const avContainer = document.querySelector('#avCollapse .accordion-body');
@@ -532,6 +542,35 @@ document.addEventListener('DOMContentLoaded', function() {
             lightingContainer.appendChild(lightingOtherBtn);
 
             soundKit.forEach(item => {
+                if (item.type === 'select') {
+                    const selectDiv = document.createElement('div');
+                    selectDiv.className = 'mb-2';
+                    const label = document.createElement('label');
+                    label.className = 'form-label';
+                    label.htmlFor = 'sound-pa';
+                    label.textContent = item.name;
+                    const select = document.createElement('select');
+                    select.className = 'form-select';
+                    select.id = 'sound-pa';
+                    const defaultOption = document.createElement('option');
+                    defaultOption.value = '';
+                    defaultOption.textContent = 'N/A';
+                    select.appendChild(defaultOption);
+                    item.options.forEach(name => {
+                        const option = document.createElement('option');
+                        option.value = name;
+                        option.textContent = name;
+                        select.appendChild(option);
+                    });
+                    select.value = selectedPA;
+                    select.addEventListener('change', () => {
+                        selectedPA = select.value;
+                    });
+                    selectDiv.append(label, select);
+                    soundContainer.appendChild(selectDiv);
+                    return;
+                }
+
                 const checkDiv = document.createElement('div');
                 checkDiv.className = 'd-flex align-items-center justify-content-between mb-2';
                 
@@ -637,6 +676,48 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
+    // Load technician select
+    const technicianList = {};
+
+    fetch('technicians.json')
+    .then(response => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+    })
+    .then(data => {
+        const container = document.querySelector('#techniciansCollapse .accordion-body');
+
+        Object.values(data).forEach((name, index) => {
+            const row = document.createElement('div');
+            row.className = 'pb-2';
+
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.className = 'form-check-input';
+            checkbox.id = `technician-${index}`;
+            checkbox.value = name;
+            checkbox.checked = selectedTechnicians.includes(name);
+
+            checkbox.addEventListener('change', () => {
+                selectedTechnicians = Array.from(
+                    container.querySelectorAll('input:checked'),
+                    input => input.value
+                );
+            });
+
+            const label = document.createElement('label');
+            label.className = 'form-check-label';
+            label.htmlFor = checkbox.id;
+            label.textContent = name;
+
+            row.append(checkbox, ' ', label);
+            container.appendChild(row);
+        });
+    })
+    .catch(error => console.error('Error fetching technician data:', error));
+
+    document.getElementById('Technicians')
+
     // Autofill button for testing
     // document.getElementById('autofill-btn').addEventListener('click', function() {
     //     document.getElementById('show-date').valueAsDate = new Date();
@@ -739,11 +820,18 @@ document.addEventListener('DOMContentLoaded', function() {
             document.getElementById('show-number').value = '';
             document.getElementById('show-name').value = '';
             document.getElementById('venue').value = 'Concert Hall';
+            selectedPA = '';
+            if (equipmentData['Concert Hall']) {
+                document.getElementById('venue').dispatchEvent(new Event('change'));
+            }
             document.getElementById('other-venue').value = '';
             document.getElementById('roof-setting').value = '';
             document.getElementById('lux-reading').checked = false;
             document.getElementById('comments').value = '';
-            document.getElementById('Technicians').value = '';
+            selectedTechnicians = [];
+            document.querySelectorAll('#techniciansCollapse input').forEach(input => {
+                input.checked = false;
+            });
             document.getElementById('Freelancers').value = '';
             document.getElementById('washup-meeting').checked = false;
 
@@ -779,6 +867,14 @@ document.addEventListener('DOMContentLoaded', function() {
     // Handle form submission
     document.querySelector('form').addEventListener('submit', async function(e) {
         e.preventDefault();
+
+        if (selectedTechnicians.length === 0) {
+            bootstrap.Collapse.getOrCreateInstance(
+                document.getElementById('techniciansCollapse')
+            ).show();
+            alert('Please select at least one technician.');
+            return;
+        }
         
         // Get Form Values
         const showDate = document.getElementById('show-date').value;
@@ -805,7 +901,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
         const equipment = collectEquipmentData();
         const comments = document.getElementById('comments').value;
-        const technicians = document.getElementById('Technicians').value;
+        const technicians = selectedTechnicians.join(', ');
         const freelancers = document.getElementById('Freelancers').value;
         const washupMeeting = document.getElementById('washup-meeting').checked;
 
@@ -815,6 +911,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 lighting: [],
                 sound: []
             };
+
+            if (venue === 'Concert Hall' && selectedPA) {
+                equipment.sound.push({ name: selectedPA, quantity: null });
+            }
 
             function processContainer(containerId, categoryKey) {
                 const container = document.querySelector(`#${containerId} .accordion-body`);
